@@ -39,7 +39,7 @@ xcodebuild \
   build
 
 echo "3. Signing nested binaries and .app bundle inside-out with hardened runtime & timestamp..."
-codesign --force --sign "$SIGNING_IDENTITY" --options runtime --timestamp --preserve-metadata=entitlements "$APPEX_PATH"
+codesign --force --sign "$SIGNING_IDENTITY" --options runtime --timestamp --entitlements "$ROOT_DIR/SwapGuard/SwapGuard Extension/SwapGuard Extension.entitlements" "$APPEX_PATH"
 codesign --force --sign "$SIGNING_IDENTITY" --options runtime --timestamp --preserve-metadata=entitlements "$APP_PATH"
 
 echo "4. Creating signed DMG..."
