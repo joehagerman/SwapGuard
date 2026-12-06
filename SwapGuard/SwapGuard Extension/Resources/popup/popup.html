@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwapGuard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <div class="brand-title">SwapGuard</div>
+          <div class="brand-subtitle">WebKit Ad &amp; Swap-Loop Blocker</div>
+        </div>
+      </div>
+      <label class="switch" title="Enable or disable SwapGuard protection">
+        <input type="checkbox" id="toggleMaster" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Active Domain Card -->
+    <section class="domain-card">
+      <div class="domain-top">
+        <div>
+          <div class="domain-label">CURRENT TAB</div>
+          <div class="domain-name" id="currentDomain">Loading…</div>
+        </div>
+        <span class="risk-badge" id="watchlistBadge">Checking…</span>
+      </div>
+      <div class="domain-actions">
+        <button class="btn-outline" id="toggleWatchlistBtn">
+          + Add to Auto-Refresh Watchlist
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Telemetry Grid -->
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statIframes">0</div>
+        <div class="stat-caption">Ad Iframes Purged</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statRefreshes">0</div>
+        <div class="stat-caption">Refreshes Blocked</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statTimers">0</div>
+        <div class="stat-caption">Timers Throttled</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSuspended">0</div>
+        <div class="stat-caption">Tabs Hibernated</div>
+      </div>
+    </section>
+
+    <!-- Protection Layers -->
+    <section class="controls-card">
+      <div class="section-header">PROTECTION LAYERS (macOS 27.3 FIX)</div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <div class="control-title">Network Content Blocker</div>
+          <div class="control-desc">Block 100+ RTB ad networks &amp; third-party ad iframes</div>
+        </div>
+        <label class="switch-sm">
+          <input type="checkbox" id="toggleContentBlocker" checked />
+          <span class="slider-sm"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <div class="control-title">Block Auto-Refresh &amp; Prebid Loops</div>
+          <div class="control-desc">Stop Drudge/GPT background reload &amp; bid loops</div>
+        </div>
+        <label class="switch-sm">
+          <input type="checkbox" id="toggleAutoRefresh" checked />
+          <span class="slider-sm"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <div class="control-title">WebKit Subframe GC Purge</div>
+          <div class="control-desc">Blank &amp; detach background iframes to free JS heap</div>
+        </div>
+        <label class="switch-sm">
+          <input type="checkbox" id="togglePurgeIframes" checked />
+          <span class="slider-sm"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div class="control-text">
+          <div class="control-title">Auto-Hibernate Watchlist Tabs</div>
+          <div class="control-desc">Suspend idle background tabs after:
+            <select id="selectSuspendMins" class="inline-select">
+              <option value="2">2 min</option>
+              <option value="5" selected>5 min</option>
+              <option value="15">15 min</option>
+              <option value="30">30 min</option>
+            </select>
+          </div>
+        </div>
+        <label class="switch-sm">
+          <input type="checkbox" id="toggleAutoSuspend" checked />
+          <span class="slider-sm"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="action-buttons">
+      <button class="btn-action btn-clean" id="btnDeepClean">
+        <span>🧹 Deep Clean Page</span>
+      </button>
+      <button class="btn-action btn-suspend" id="btnSuspendCurrent">
+        <span>❄️ Hibernate Tab</span>
+      </button>
+    </section>
+
+    <button class="btn-full" id="btnSuspendAllWatchlist">
+      ❄️ Hibernate All Background Watchlist Tabs Now
+    </button>
+
+    <!-- Watchlist Drawer Toggle -->
+    <details class="watchlist-drawer">
+      <summary>Manage Auto-Refresh Watchlist (<span id="watchlistCount">20</span> sites)</summary>
+      <div class="watchlist-body">
+        <div class="watchlist-input-row">
+          <input type="text" id="inputWatchlistDomain" placeholder="e.g. drudgereport.com" />
+          <button id="btnAddDomain">Add</button>
+        </div>
+        <div class="watchlist-chips" id="watchlistContainer"></div>
+      </div>
+    </details>
+
+    <footer class="footer" id="statusFooter">
+      Active • Protecting WebKit against swap memory loops
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

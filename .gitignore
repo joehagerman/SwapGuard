@@ -1,0 +1,35 @@
+# macOS System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Xcode & Build Artifacts
+build/
+DerivedData/
+xcuserdata/
+*.dSYM
+*.dSYM.zip
+SwapGuard/build/
+SwapGuard.app/
+dist/
+*.dmg
+*.zip
+*.pkg
+
+# Credentials, Keys, Certificates & Secrets
+*.pem
+*.key
+*.cer
+*.crt
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+
+# Logs & Temporary Files
+*.log

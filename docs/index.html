@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwapGuard — Safari Ad &amp; Memory Loop Blocker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Signed &amp; Notarized for macOS</div>
+      <h1>SwapGuard</h1>
+      <p class="subtitle">
+        Native macOS Safari Content Blocker &amp; WebKit Memory Loop Guard.
+        Stops 20–90 GB swap memory leaks from auto-refreshing, ad-heavy sites like Drudge Report.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/joehagerman/SwapGuard/releases/latest/download/SwapGuard-v1.0.0-macOS.dmg">
+          Download for macOS (.dmg)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/joehagerman/SwapGuard/releases/latest/download/SwapGuard-v1.0.0-macOS.zip">
+          Download ZIP
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/joehagerman/SwapGuard">
+          View on GitHub
+        </a>
+      </div>
+      <p class="meta">Version 1.0.0 • macOS 12.0+ • Apple Silicon (arm64)</p>
+    </div>
+  </header>
+
+  <main class="container features">
+    <section class="grid">
+      <div class="card">
+        <h3>100+ RTB Ad Networks Blocked</h3>
+        <p>Native WebKit <code>declarativeNetRequest</code> rules block programmatic ad exchanges and third-party iframes before they instantiate.</p>
+      </div>
+      <div class="card">
+        <h3>Auto-Refresh Circuit Breaker</h3>
+        <p>Neutralizes <code>&lt;meta http-equiv="refresh"&gt;</code>, <code>autoRefresh()</code>, <code>googletag.pubads().refresh()</code>, and Prebid bid loops.</p>
+      </div>
+      <div class="card">
+        <h3>WebKit Subframe GC Purge</h3>
+        <p>Safely stops and blanks detached ad iframes to <code>about:blank</code> so WebKit immediately frees <code>JSGlobalObject</code> heap.</p>
+      </div>
+      <div class="card">
+        <h3>Background Tab Hibernation</h3>
+        <p>Automatically suspends idle background tabs on your High-Risk Watchlist to a 0 MB local card—restore with one click.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>SwapGuard for Safari • <a href="https://github.com/joehagerman/SwapGuard/releases">All Releases</a></p>
+  </footer>
+</body>
+</html>

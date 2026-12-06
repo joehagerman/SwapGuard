@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suspended Tab — SwapGuard</title>
+  <link rel="stylesheet" href="suspended.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="card" id="restoreCard" tabindex="0" role="button" aria-label="Click or press Space to restore tab">
+      <div class="badge-row">
+        <span class="pill pill-shield">🛡️ SwapGuard Memory Protection</span>
+        <span class="pill pill-reason" id="suspendReason">Auto-Suspended Background Tab</span>
+      </div>
+
+      <h1 id="pageTitle">Suspended Webpage</h1>
+      <p class="url" id="pageUrl">https://drudgereport.com</p>
+
+      <div class="stats-banner">
+        <div class="stat-item">
+          <span class="stat-value">0 MB</span>
+          <span class="stat-label">Active WebKit Ad Heap</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value">100% Stopped</span>
+          <span class="stat-label">Ad Iframes &amp; Refresh Loops</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="suspendedTime">Just now</span>
+          <span class="stat-label">Hibernated At</span>
+        </div>
+      </div>
+
+      <p class="explanation">
+        This tab was hibernated by <strong>SwapGuard</strong> to prevent background programmatic ad iframes and rogue WebKit reload loops from consuming macOS swap memory.
+      </p>
+
+      <div class="actions">
+        <button id="restoreBtn" class="btn-primary">
+          <span>⚡ Restore Tab Now</span>
+          <kbd>Space</kbd>
+        </button>
+      </div>
+    </div>
+  </main>
+  <script src="suspended.js"></script>
+</body>
+</html>
